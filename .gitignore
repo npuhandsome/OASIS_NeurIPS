@@ -1,0 +1,32 @@
+# Python & tests
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Logs & experiment outputs
+/logs/
+/runs/
+/eval_logs/
+swanlog/
+wandb/
+*.log
+*.pid
+
+# Large checkpoints, datasets & downloaded pretrained backbones (keep pretrained_models/configs/ tracked)
+/ckpt
+/ckpt/
+/datasets/
+/pretrained_models/prism-qwen25-extra-dinosiglip-224px-0_5b
+/pretrained_models/Qwen2.5-0.5B
+/pretrained_models/DA3METRIC-LARGE
+/pretrained_models/ViT-SO400M-14-SigLIP
+/pretrained_models/vit_large_patch14_reg4_dinov2.lvd142m
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

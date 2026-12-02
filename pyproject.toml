@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oasis"
+version = "0.1.0"
+description = "OASIS: Observation-Action Space Alignment via SE(3) Trajectory Prediction for Robotic Manipulation"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = "MIT AND Apache-2.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "LICENSES/*"]
+authors = [
+    {name = "Xinzhe Chen"},
+    {name = "Sihua Ren"},
+    {name = "Liqi Huang"},
+    {name = "Haowen Sun"},
+    {name = "Mingyang Li"},
+    {name = "Zeyang Liu"},
+    {name = "Xingyu Chen", email = "chenxingyu1990@xjtu.edu.cn"},
+    {name = "Xuguang Lan", email = "xglan@mail.xjtu.edu.cn"},
+]
+keywords = ["vision-language-action models", "SE(3) trajectory prediction", "embodied ai", "robotic manipulation"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3.10",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "accelerate>=0.25.0",
+    "addict==2.4.0",
+    "dlimp @ git+https://github.com/moojink/dlimp_openvla.git@040105d256bd28866cc6620621a3d5f7b6b91b46",
+    "draccus==0.8.0",
+    "einops",
+    "h5py",
+    "huggingface_hub",
+    "imageio",
+    "imageio-ffmpeg",
+    "jsonlines",
+    "matplotlib",
+    "msgpack>=1.0.0",
+    "numpy>=1.24,<2",
+    "omegaconf==2.3.0",
+    "pandas",
+    "peft==0.11.1",
+    "pillow",
+    "protobuf>=3.20.3,<5",
+    "pyarrow",
+    "rich",
+    "safetensors",
+    "sentencepiece==0.1.99",
+    "tensorflow==2.15.0",
+    "tensorflow_datasets==4.9.3",
+    "tensorflow_graphics==2021.12.3",
+    "tensorflow-metadata==1.17.2",
+    "timm==0.9.10",
+    "torch==2.9.0",
+    "torchvision==0.24.0",
+    "tokenizers==0.19.1",
+    "tqdm",
+    "transformers @ git+https://github.com/moojink/transformers-openvla-oft.git@bc339d9ad707454c0c115970db43c260067c61ab",
+    "websockets>=14.0",
+]
+
+[project.optional-dependencies]
+swanlab = ["swanlab[dashboard]==0.5.9", "swanboard==0.1.8b1", "peewee>=3,<4"]
+
+[project.urls]
+Homepage = "https://oasis-neurips.github.io"
+Paper = "https://arxiv.org/abs/2605.25829"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["oasis*", "prismatic*", "realworld_deployment*"]
+exclude = ["ckpt*", "eval_logs*", "logs*", "runs*", "pretrained_models*"]
+
+
+[tool.setuptools.package-data]
+"prismatic.models.depth_anything_3" = ["configs/*.yaml"]
